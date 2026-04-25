@@ -1,0 +1,22 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>body{margin:0;padding:22px;background:var(--surface-2);font-family:var(--font-sans);display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;max-width:420px}
+.label{font:500 14px var(--font-sans);color:var(--fg-1)}
+.input{height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--border);background:var(--white);font:400 14px var(--font-sans);color:var(--fg-1);box-shadow:var(--shadow-xs)}
+.input:focus{outline:none;border-color:var(--zinc-400);box-shadow:0 0 0 3px rgba(161,161,170,0.2)}
+.input.err{border-color:var(--red-500);box-shadow:var(--shadow-ring-destructive)}
+.hint{font:400 12px var(--font-sans);color:var(--fg-2)}
+.err-txt{font:400 12px var(--font-sans);color:var(--red-500)}</style>
+</head><body>
+<div class="field">
+  <label class="label">Email</label>
+  <input class="input" placeholder="you@example.com" value="sam@thutest.io">
+  <span class="hint">We'll only use this to sign you in.</span>
+</div>
+<div class="field">
+  <label class="label">Product URL</label>
+  <input class="input err" value="not a url">
+  <span class="err-txt">Enter a valid product URL.</span>
+</div>
+</body></html>

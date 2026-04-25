@@ -1,0 +1,264 @@
+/* ============================================================
+   Shadcn Thutest — Colors & Type
+   Based on the default shadcn/ui + Tailwind zinc palette, with
+   expressive accent gradients inspired by Promer (creative SaaS)
+   and a calm, utility-first workspace aesthetic (ElevenLabs).
+   ============================================================ */
+
+/* ---- Fonts -------------------------------------------------- */
+/* Inter + Inter Display — the real brand TTFs, loaded from /fonts.
+   Inter Display is used for display sizes (≥3xl); Inter for UI text.
+   JetBrains Mono + Instrument Serif remain Google-hosted for code/serif. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap');
+
+/* Inter — UI text */
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100; src: url('fonts/Inter-Thin.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 100; src: url('fonts/Inter-ThinItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 200; src: url('fonts/Inter-ExtraLight.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 200; src: url('fonts/Inter-ExtraLightItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 300; src: url('fonts/Inter-Light.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 300; src: url('fonts/Inter-LightItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; src: url('fonts/Inter-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; src: url('fonts/Inter-Italic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; src: url('fonts/Inter-Medium.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 500; src: url('fonts/Inter-MediumItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; src: url('fonts/Inter-SemiBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 600; src: url('fonts/Inter-SemiBoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 700; src: url('fonts/Inter-Bold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 700; src: url('fonts/Inter-BoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 800; src: url('fonts/Inter-ExtraBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 800; src: url('fonts/Inter-ExtraBoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 900; src: url('fonts/Inter-Black.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter'; font-style: italic; font-weight: 900; src: url('fonts/Inter-BlackItalic.ttf') format('truetype'); font-display: swap; }
+
+/* Inter Display — display / headline type (optimized for ≥24px) */
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 100; src: url('fonts/InterDisplay-Thin.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 100; src: url('fonts/InterDisplay-ThinItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 200; src: url('fonts/InterDisplay-ExtraLight.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 200; src: url('fonts/InterDisplay-ExtraLightItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 300; src: url('fonts/InterDisplay-Light.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 300; src: url('fonts/InterDisplay-LightItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 400; src: url('fonts/InterDisplay-Regular.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 400; src: url('fonts/InterDisplay-Italic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 500; src: url('fonts/InterDisplay-Medium.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 500; src: url('fonts/InterDisplay-MediumItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 600; src: url('fonts/InterDisplay-SemiBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 600; src: url('fonts/InterDisplay-SemiBoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 700; src: url('fonts/InterDisplay-Bold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 700; src: url('fonts/InterDisplay-BoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 800; src: url('fonts/InterDisplay-ExtraBold.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 800; src: url('fonts/InterDisplay-ExtraBoldItalic.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: normal; font-weight: 900; src: url('fonts/InterDisplay-Black.ttf') format('truetype'); font-display: swap; }
+@font-face { font-family: 'Inter Display'; font-style: italic; font-weight: 900; src: url('fonts/InterDisplay-BlackItalic.ttf') format('truetype'); font-display: swap; }
+
+:root {
+  /* ---- Color primitives: shadcn zinc scale ------------------ */
+  --zinc-50:  rgb(250, 250, 250);
+  --zinc-100: rgb(244, 244, 245);
+  --zinc-200: rgb(228, 228, 231);
+  --zinc-300: rgb(212, 212, 216);
+  --zinc-400: rgb(161, 161, 170);
+  --zinc-500: rgb(113, 113, 122);
+  --zinc-600: rgb(82, 82, 91);
+  --zinc-700: rgb(63, 63, 70);
+  --zinc-800: rgb(39, 39, 42);
+  --zinc-900: rgb(24, 24, 27);
+  --zinc-950: rgb(9, 9, 11);
+
+  /* ---- Pure anchors ---------------------------------------- */
+  --white: rgb(255, 255, 255);
+  --black: rgb(0, 0, 0);
+
+  /* ---- Semantic accents (Tailwind-aligned) ----------------- */
+  --red-500:    rgb(239, 68, 68);
+  --red-600:    rgb(220, 38, 38);
+  --red-glow:   rgba(239, 68, 68, 0.3);
+  --blue-400:   rgb(147, 197, 253);
+  --blue-500:   rgb(59, 130, 246);
+  --blue-600:   rgb(51, 138, 243);
+  --violet-500: rgb(138, 56, 245);
+  --violet-600: rgb(123, 97, 255);
+  --purple-400: rgb(151, 71, 255);
+  --green-500:  rgb(109, 165, 68);
+  --green-700:  rgb(73, 110, 45);
+  --orange-500: rgb(255, 152, 17);
+  --yellow-400: rgb(255, 218, 68);
+  --brand-red:  rgb(216, 0, 39);    /* high-saturation hero red */
+
+  /* ---- Expressive (Promer-derived) creative gradients ------ */
+  --grad-creative: linear-gradient(135deg, #416FFD 0%, #CA43FF 50%, #FF6145 100%);
+  --grad-ai:       linear-gradient(135deg, #7B61FF 0%, #3B82F6 100%);
+  --grad-hero:     linear-gradient(180deg, #FFFFFF 0%, #F4F4F5 50%, #EDE9FE 100%);
+  --grad-sparkle:  radial-gradient(ellipse at top right, rgba(151,71,255,0.18), transparent 60%),
+                   radial-gradient(ellipse at bottom left, rgba(249,115,22,0.12), transparent 60%);
+
+  /* ---- Semantic tokens (shadcn contract) -------------------- */
+  --background:        var(--white);
+  --foreground:        var(--zinc-950);
+  --card:              var(--white);
+  --card-foreground:   var(--zinc-950);
+  --popover:           var(--white);
+  --popover-foreground:var(--zinc-950);
+  --primary:           var(--zinc-900);
+  --primary-foreground:var(--zinc-50);
+  --secondary:         var(--zinc-100);
+  --secondary-foreground: var(--zinc-900);
+  --muted:             var(--zinc-100);
+  --muted-foreground:  var(--zinc-500);
+  --accent:            var(--zinc-100);
+  --accent-foreground: var(--zinc-900);
+  --destructive:       var(--red-500);
+  --destructive-foreground: var(--zinc-50);
+  --border:            var(--zinc-200);
+  --input:             var(--zinc-200);
+  --ring:              var(--zinc-400);
+
+  /* ---- Foreground aliases --------------------------------- */
+  --fg-1: var(--zinc-950);   /* primary text */
+  --fg-2: var(--zinc-500);   /* secondary/muted text */
+  --fg-3: var(--zinc-400);   /* tertiary / placeholder */
+  --fg-inverse: var(--zinc-50);
+
+  /* ---- Surfaces ------------------------------------------- */
+  --surface-1: var(--white);    /* card */
+  --surface-2: var(--zinc-100); /* panel / subtle bg */
+  --surface-3: var(--zinc-200); /* hairline / chip */
+
+  /* ---- Radii ---------------------------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius:    6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 24px;
+  --radius-full: 9999px;
+
+  /* ---- Spacing (Tailwind 4px grid) ------------------------ */
+  --space-0: 0px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---- Shadows (shadcn defaults) -------------------------- */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.06), 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-ring-destructive: 0 0 0 3px var(--red-glow);
+
+  /* ---- Fonts ---------------------------------------------- */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Display', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Type scale (Tailwind) ------------------------------ */
+  --text-xs:   12px;   --leading-xs:   16px;
+  --text-sm:   14px;   --leading-sm:   20px;
+  --text-base: 16px;   --leading-base: 24px;
+  --text-lg:   18px;   --leading-lg:   28px;
+  --text-xl:   20px;   --leading-xl:   28px;
+  --text-2xl:  24px;   --leading-2xl:  32px;
+  --text-3xl:  30px;   --leading-3xl:  36px;
+  --text-4xl:  36px;   --leading-4xl:  40px;
+  --text-5xl:  48px;   --leading-5xl:  1;
+  --text-6xl:  60px;   --leading-6xl:  1;
+  --text-7xl:  72px;   --leading-7xl:  1;
+  --text-8xl:  96px;   --leading-8xl:  1;
+
+  /* ---- Motion --------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 320ms;
+}
+
+/* ---- Dark theme ------------------------------------------ */
+.dark, [data-theme="dark"] {
+  --background:        var(--zinc-950);
+  --foreground:        var(--zinc-50);
+  --card:              var(--zinc-900);
+  --card-foreground:   var(--zinc-50);
+  --popover:           var(--zinc-900);
+  --popover-foreground:var(--zinc-50);
+  --primary:           var(--zinc-50);
+  --primary-foreground:var(--zinc-900);
+  --secondary:         var(--zinc-800);
+  --secondary-foreground: var(--zinc-50);
+  --muted:             var(--zinc-800);
+  --muted-foreground:  var(--zinc-400);
+  --accent:            var(--zinc-800);
+  --accent-foreground: var(--zinc-50);
+  --border:            rgba(250, 250, 250, 0.10);
+  --input:             rgba(250, 250, 250, 0.15);
+  --ring:              var(--zinc-300);
+
+  --fg-1: var(--zinc-50);
+  --fg-2: var(--zinc-400);
+  --fg-3: var(--zinc-500);
+  --surface-1: var(--zinc-900);
+  --surface-2: var(--zinc-800);
+  --surface-3: rgba(250,250,250,0.08);
+}
+
+/* ---- Base type ------------------------------------------- */
+html, body { font-family: var(--font-sans); color: var(--fg-1); background: var(--background); }
+
+/* Headings — scaled from the typography scale. No top margin; let
+   layout control spacing. Tight tracking on display sizes. */
+h1, .h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: var(--text-5xl); line-height: var(--leading-5xl);
+  letter-spacing: -0.02em;
+}
+h2, .h2 {
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-3xl);
+  line-height: var(--leading-3xl); letter-spacing: -0.02em;
+}
+h3, .h3 {
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-2xl);
+  line-height: var(--leading-2xl); letter-spacing: -0.01em;
+}
+h4, .h4 {
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-xl);
+  line-height: var(--leading-xl); letter-spacing: -0.01em;
+}
+h5, .h5 { font-weight: 600; font-size: var(--text-lg); line-height: var(--leading-lg); }
+h6, .h6 { font-weight: 600; font-size: var(--text-base); line-height: var(--leading-base); }
+
+p, .p { font-size: var(--text-base); line-height: var(--leading-base); color: var(--fg-1); }
+.lead { font-size: var(--text-lg); line-height: var(--leading-lg); color: var(--fg-2); }
+.muted { color: var(--fg-2); font-size: var(--text-sm); line-height: var(--leading-sm); }
+.tiny { font-size: var(--text-xs); line-height: var(--leading-xs); color: var(--fg-2); }
+.label { font-size: var(--text-sm); font-weight: 500; color: var(--fg-1); }
+.serif-display { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-5xl); line-height: 1.05; letter-spacing: -0.01em; }
+
+code, kbd, pre, .mono {
+  font-family: var(--font-mono);
+  font-size: calc(var(--text-sm) - 1px);
+}
+kbd {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 2px 6px; border-radius: var(--radius-sm);
+  background: var(--surface-2); color: var(--fg-2);
+  border: 1px solid var(--border);
+  font-size: 11px; font-weight: 500; line-height: 1;
+}
+
+/* Gradient text utility — used for AI/creative moments. */
+.text-gradient-creative {
+  background: var(--grad-creative);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}

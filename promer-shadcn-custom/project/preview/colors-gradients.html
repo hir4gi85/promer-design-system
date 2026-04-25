@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>body{margin:0;padding:20px;background:var(--surface-2);font-family:var(--font-sans)}
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:12px;align-items:stretch}
+.block{flex:1;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-height:64px;justify-content:center}
+.ai-solid{background:var(--violet-600);color:#fff}
+.creative{background:var(--grad-creative);color:#fff}
+.title{font:600 14px var(--font-sans)}
+.sub{font:400 12px var(--font-sans);opacity:.85}
+.rule{display:flex;gap:10px;align-items:flex-start;font:400 12px var(--font-sans);color:var(--fg-2);line-height:1.5}
+.rule b{color:var(--fg-1);font-weight:600}
+.dot{flex-shrink:0;width:6px;height:6px;border-radius:9999px;background:var(--fg-2);margin-top:7px}
+.dot.ok{background:var(--green-500)}
+.dot.no{background:var(--red-500)}
+h4{margin:0;font-size:13px;font-weight:600;color:var(--fg-2);letter-spacing:.04em;text-transform:uppercase}</style>
+</head><body>
+<div class="card">
+  <h4>Brand accents — use with restraint</h4>
+  <div class="row">
+    <div class="block ai-solid">
+      <div class="title">✦ AI violet (solid)</div>
+      <div class="sub">var(--violet-600) · #7B61FF</div>
+    </div>
+    <div class="block creative">
+      <div class="title">Creative gradient</div>
+      <div class="sub">violet → pink → orange</div>
+    </div>
+  </div>
+  <div class="rule"><span class="dot ok"></span><div><b>AI violet — solid only.</b> Use for AI-signal moments: AI suggestions, "Picked for you", generate chips. Never the primary action color — keep user focus on the real primary.</div></div>
+  <div class="rule"><span class="dot no"></span><div><b>Creative gradient — decorative only.</b> Reserved for special illustrative surfaces (brand decor, hero ornaments). Avoid in app/web UI chrome, buttons, and functional elements.</div></div>
+</div>
+</body></html>

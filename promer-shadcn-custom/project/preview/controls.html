@@ -1,0 +1,23 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css">
+<style>body{margin:0;padding:22px;background:var(--surface-2);font-family:var(--font-sans);display:flex;flex-direction:column;gap:14px}
+.row{display:flex;gap:14px;align-items:center}
+.sw{width:36px;height:20px;background:var(--zinc-200);border-radius:9999px;padding:2px;position:relative;cursor:pointer}
+.sw.on{background:var(--zinc-900)}
+.sw .knob{width:16px;height:16px;background:#fff;border-radius:9999px;box-shadow:var(--shadow-xs);transition:transform var(--dur) var(--ease-out)}
+.sw.on .knob{transform:translateX(16px)}
+.cb{width:16px;height:16px;border:1px solid var(--border);border-radius:4px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.cb.on{background:var(--zinc-900);border-color:var(--zinc-900);color:#fff;font-size:11px}
+.rd{width:16px;height:16px;border:1px solid var(--border);border-radius:9999px;background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.rd.on::after{content:'';width:8px;height:8px;border-radius:9999px;background:var(--zinc-900)}
+label{font:500 14px var(--font-sans)}
+.slider{position:relative;width:240px;height:20px;display:flex;align-items:center}
+.track{height:4px;background:var(--zinc-200);border-radius:9999px;width:100%}
+.fill{position:absolute;height:4px;background:var(--zinc-900);border-radius:9999px;width:60%}
+.thumb{position:absolute;left:calc(60% - 8px);width:16px;height:16px;background:#fff;border:2px solid var(--zinc-900);border-radius:9999px}</style>
+</head><body>
+<div class="row"><div class="sw on"><div class="knob"></div></div><label>Auto-generate on paste</label></div>
+<div class="row"><span class="cb on">✓</span><label>Include product shots</label><span class="cb" style="margin-left:16px"></span><label>Include testimonials</label></div>
+<div class="row"><span class="rd on"></span><label>Static ad</label><span class="rd" style="margin-left:16px"></span><label>Video ad</label></div>
+<div class="row"><label style="width:70px">Intensity</label><div class="slider"><div class="track"></div><div class="fill"></div><div class="thumb"></div></div><span class="mono" style="font:500 12px var(--font-mono);color:var(--fg-2)">60%</span></div>
+</body></html>

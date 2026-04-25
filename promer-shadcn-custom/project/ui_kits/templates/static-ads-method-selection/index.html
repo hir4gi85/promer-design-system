@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Static ads — Choose a method</title>
+
+  <link rel="stylesheet" href="../../../colors_and_type.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Inter Display"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+
+    /* Card hover: subtle lift */
+    .method-card {
+      cursor: pointer;
+      transition: transform 180ms cubic-bezier(0.16,1,0.3,1);
+    }
+    .method-card:hover { transform: translateY(-4px); }
+    .method-card:hover .card-thumb { box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .card-thumb {
+      transition: box-shadow 180ms cubic-bezier(0.16,1,0.3,1);
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+    integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+    integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+    integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+    crossorigin="anonymous"></script>
+
+  <!-- SidebarNav -->
+  <script type="text/babel" src="../../navigation/sidebar-nav/SidebarNav.jsx"></script>
+</head>
+<body>
+
+<script type="text/babel" data-presets="react">
+  const { useState } = React;
+
+  // ── Data config ─────────────────────────────────────────────────
+  // To add a new method: append one object here. No JSX changes needed.
+  const STATIC_AD_METHODS = [
+    {
+      id: 'ad-clone',
+      title: 'Ad Clone',
+      description: 'Create on-brand ads using proven, high-performing creative structures.',
+      headerLabel: 'Pick winning template',
+      thumbnail: './assets/ad-clone-thumbnail.png',
+    },
+    {
+      id: 'ad-concept',
+      title: 'Ad Concept',
+      description: 'Generate and compare different ad ideas to find the best direction.',
+      headerLabel: 'Ad concept',
+      thumbnail: './assets/ad-concept-thumbnail.png',
+    },
+    {
+      id: 'ad-prompt',
+      title: 'Ad Prompt',
+      description: 'Describe your creative idea to generate custom ads tailored to your product.',
+      headerLabel: 'Describe your idea',
+      thumbnail: './assets/ad-prompt-thumbnail.png',
+    },
+  ];
+
+  // ── Sparkle decoration (Star 28 from Figma: 4-pt star, off-white) ─
+  // Exact path from the Figma 4-point sparkle style
+  function Sparkle({ size = 28, style = {} }) {
+    return (
+      <svg
+        width={size} height={size}
+        viewBox="0 0 28 28"
+        fill="none"
+        aria-hidden
+        style={{ pointerEvents: 'none', ...style }}
+      >
+        <path
+          d="M14 1 C14.6 6.5 15.5 13.4 27 14 C15.5 14.6 14.6 21.5 14 27 C13.4 21.5 12.5 14.6 1 14 C12.5 13.4 13.4 6.5 14 1Z"
+          fill="rgba(255,253,253,0.9)"
+        />
+      </svg>
+    );
+  }
+
+  // ── Method card ──────────────────────────────────────────────────
+  function MethodCard({ method, onClick }) {
+    return (
+      <article
+        className="method-card flex flex-col gap-2"
+        style={{ width: 330 }}
+        onClick={() => onClick?.(method)}
+        role="button"
+        tabIndex={0}
+        aria-label={`Choose ${method.title}`}
+        onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && onClick?.(method)}
+      >
+        {/* Thumbnail — 330×330, border-radius 12 exactly from Figma */}
+        <div
+          className="card-thumb overflow-hidden"
+          style={{ width: 330, height: 330, borderRadius: 12, flexShrink: 0 }}
+        >
+          <img
+            src={method.thumbnail}
+            alt={method.title}
+            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+          />
+        </div>
+
+        {/* Text area — 8px gap from thumb, 80px tall block, padding 8px top/bottom */}
+        <div
+          className="flex flex-col"
+          style={{ gap: 6, padding: '8px 0', width: 330 }}
+        >
+          {/* Title — Inter Bold 18px, 100% line-height, rgb(42,42,42) */}
+          <span
+            style={{
+              fontFamily: 'Inter, system-ui, sans-serif',
+              fontWeight: 700,
+              fontSize: 18,
+              lineHeight: '100%',
+              color: 'rgb(42,42,42)',
+            }}
+          >
+            {method.title}
+          </span>
+          {/* Description — Inter Medium 13px/18px, rgb(102,102,102) */}
+          <span
+            style={{
+              fontFamily: 'Inter, system-ui, sans-serif',
+              fontWeight: 500,
+              fontSize: 13,
+              lineHeight: '18px',
+              color: 'rgb(102,102,102)',
+            }}
+          >
+            {method.description}
+          </span>
+        </div>
+      </article>
+    );
+  }
+
+  // ── Page ─────────────────────────────────────────────────────────
+  function StaticAdsMethodSelection({ onSelect }) {
+    const [active, setActive] = useState('static-ads');
+
+    // Sparkle positions (scattered around content area, matching Figma feel)
+    const sparkles = [
+      { top: 52,  left: 120,  size: 18, opacity: 0.7 },
+      { top: 68,  left: 980,  size: 22, opacity: 0.8 },
+      { top: 108, left: 240,  size: 14, opacity: 0.5 },
+      { top: 88,  left: 1240, size: 16, opacity: 0.6 },
+      { top: 590, left: 150,  size: 20, opacity: 0.65 },
+      { top: 620, left: 1160, size: 28, opacity: 0.8 },
+      { top: 680, left: 400,  size: 14, opacity: 0.5 },
+      { top: 700, left: 860,  size: 18, opacity: 0.6 },
+      { top: 730, left: 1080, size: 12, opacity: 0.5 },
+    ];
+
+    return (
+      <>
+        <SidebarNav
+          activeItem={active}
+          iconBase="../../navigation/sidebar-nav/icons/"
+          onNavigate={setActive}
+          credits={70}
+          notificationCount={0}
+          user={{ initials: 'A' }}
+        />
+
+        {/* Main canvas — left-offset by sidebar width, fills viewport */}
+        <main
+          style={{
+            position: 'fixed',
+            left: 80,
+            top: 0,
+            right: 0,
+            bottom: 0,
+            overflow: 'hidden',
+            // Body bg: white + subtle texture exactly as Figma spec
+            background: 'url(./assets/bg-texture.png) center / cover no-repeat, rgb(255,255,255)',
+          }}
+        >
+          {/* Sparkle decorations */}
+          {sparkles.map((s, i) => (
+            <Sparkle
+              key={i}
+              size={s.size}
+              style={{
+                position: 'absolute',
+                top: s.top,
+                left: s.left,
+                opacity: s.opacity,
+              }}
+            />
+          ))}
+
+          {/* Content: centered vertically + horizontally */}
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: 0,
+            }}
+          >
+            {/* Title — Inter Bold 24px, letterSpacing -0.175px, rgb(0,0,0) */}
+            <h1
+              style={{
+                fontFamily: 'Inter, system-ui, sans-serif',
+                fontWeight: 700,
+                fontSize: 24,
+                lineHeight: 1.2,
+                letterSpacing: '-0.175px',
+                color: 'rgb(0,0,0)',
+                textAlign: 'center',
+                margin: 0,
+                marginBottom: 32,
+              }}
+            >
+              Choose a way to create your winning ads
+            </h1>
+
+            {/* Cards row — 330×422 each, 24px gap, exactly from Figma */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'row',
+                gap: 24,
+                alignItems: 'flex-start',
+              }}
+            >
+              {STATIC_AD_METHODS.map((method) => (
+                <MethodCard
+                  key={method.id}
+                  method={method}
+                  onClick={onSelect}
+                />
+              ))}
+            </div>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  // ── Demo shell ───────────────────────────────────────────────────
+  function App() {
+    const [selected, setSelected] = useState(null);
+
+    // Persist selected method across reload
+    React.useEffect(() => {
+      const saved = localStorage.getItem('static-ads-selected');
+      if (saved) setSelected(JSON.parse(saved));
+    }, []);
+
+    const handleSelect = (method) => {
+      setSelected(method);
+      localStorage.setItem('static-ads-selected', JSON.stringify(method));
+    };
+
+    return (
+      <>
+        <StaticAdsMethodSelection onSelect={handleSelect} />
+        {/* Selection toast — floats above content, auto-dismisses */}
+        {selected && (
+          <div
+            style={{
+              position: 'fixed',
+              bottom: 24,
+              left: '50%',
+              transform: 'translateX(-50%)',
+              background: 'rgb(24,24,27)',
+              color: 'white',
+              borderRadius: 8,
+              padding: '10px 20px',
+              fontSize: 14,
+              fontFamily: 'Inter, system-ui, sans-serif',
+              fontWeight: 500,
+              zIndex: 100,
+              pointerEvents: 'none',
+              boxShadow: '0 4px 16px rgba(0,0,0,0.18)',
+            }}
+          >
+            {selected.headerLabel} ↗
+          </div>
+        )}
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+
+<div id="root"></div>
+</body>
+</html>

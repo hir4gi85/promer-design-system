@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sidebar Nav — Shadcn Thutest</title>
+
+  <link rel="stylesheet" href="../../../colors_and_type.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Inter Display"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html, body { background: var(--zinc-50); }
+    body { font-family: 'Inter', system-ui, sans-serif; color: var(--zinc-900); }
+    .display { font-family: 'Inter Display', 'Inter', sans-serif; letter-spacing: -0.02em; }
+
+    /* Simple dashed frame like the Figma spec frames, for the static
+       state-matrix panel. */
+    .spec-frame {
+      border: 1px dashed rgb(138,56,245);
+      border-radius: 6px;
+    }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+    integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+    integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+    integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+    crossorigin="anonymous"></script>
+
+  <!-- The component under review -->
+  <script type="text/babel" src="./SidebarNav.jsx"></script>
+</head>
+<body>
+
+<script type="text/babel" data-presets="react">
+  const { useState } = React;
+
+  function Demo() {
+    // Persist active across reload — handy during iteration.
+    const [active, setActive] = useState(() =>
+      localStorage.getItem('sidebar-demo-active') || 'home'
+    );
+    const onNavigate = (id) => {
+      setActive(id);
+      localStorage.setItem('sidebar-demo-active', id);
+    };
+
+    return (
+      <>
+        <SidebarNav
+          activeItem={active}
+          onNavigate={onNavigate}
+          credits={70}
+          notificationCount={3}
+          user={{ initials: 'A' }}
+        />
+
+        {/* Content area, pushed right by the 80px rail */}
+        <main className="pl-20">
+          <div className="max-w-[980px] mx-auto px-10 py-10">
+            <header className="mb-8">
+              <div className="text-[11px] font-semibold tracking-[0.12em] uppercase text-zinc-500 mb-2">
+                Navigation / SidebarNav
+              </div>
+              <h1 className="display text-4xl font-semibold text-zinc-950 mb-3">
+                Sidebar nav
+              </h1>
+              <p className="text-zinc-600 text-base max-w-[62ch]">
+                Reusable 80px icon-only rail for the app workspace. Data-driven
+                config, <code className="px-1 rounded bg-zinc-100 text-[13px]">activeItem</code> prop,
+                icons lifted straight from the Figma source, colors mapped to
+                the zinc scale.
+              </p>
+            </header>
+
+            {/* Current state callout */}
+            <section className="mb-10 rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm">
+              <div className="text-[11px] font-semibold tracking-[0.12em] uppercase text-zinc-500 mb-2">
+                Live
+              </div>
+              <div className="flex items-baseline gap-3">
+                <span className="display text-3xl font-semibold text-zinc-950">
+                  {SidebarNavDefaultItems.find(i => i.id === active)?.label}
+                </span>
+                <span className="text-zinc-500 text-sm">
+                  is active — click any rail icon to change
+                </span>
+              </div>
+            </section>
+
+            {/* State matrix */}
+            <section className="mb-10">
+              <h2 className="display text-xl font-semibold text-zinc-950 mb-4">
+                Item states
+              </h2>
+              <div className="rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm">
+                <StateMatrix />
+              </div>
+            </section>
+
+            {/* Config docs */}
+            <section className="mb-10">
+              <h2 className="display text-xl font-semibold text-zinc-950 mb-4">
+                Data-driven config
+              </h2>
+              <div className="rounded-2xl border border-zinc-200 bg-zinc-950 p-6 text-zinc-100">
+                <pre className="text-[12.5px] leading-5 font-mono overflow-x-auto" style={{fontFamily:"'JetBrains Mono', ui-monospace, monospace"}}>
+{`// Append a new object to add a feature — no component changes required.
+const NAV_ITEMS = [
+  { id: 'home',        label: 'Home',       icon: './icons/home.svg' },
+  { id: 'static-ads',  label: 'Static ads', icon: './icons/static-ads.svg' },
+  { id: 'video-ads',   label: 'Video ads',  icon: './icons/video-ads.svg' },
+  { id: 'ad-library',  label: 'Ad library', icon: './icons/ad-library.svg' },
+  { id: 'ad-spy',      label: 'Ad spy',     icon: './icons/ad-spy.svg' },
+  { id: 'my-ads',      label: 'My ads',     icon: './icons/my-ads.svg' },
+  { id: 'products',    label: 'Products',   icon: './icons/products.svg' },
+  { id: 'brand-kit',   label: 'Brand kit',  icon: './icons/brand-kit.svg' },
+  // + { id: 'analytics', label: 'Analytics', icon: './icons/analytics.svg' },
+];
+
+<SidebarNav
+  activeItem={active}
+  onNavigate={setActive}
+  credits={70}
+  notificationCount={3}
+  user={{ initials: 'A' }}
+/>`}
+                </pre>
+              </div>
+            </section>
+
+            <section className="mb-10">
+              <h2 className="display text-xl font-semibold text-zinc-950 mb-4">
+                Props
+              </h2>
+              <div className="rounded-2xl border border-zinc-200 bg-white overflow-hidden shadow-sm">
+                <table className="w-full text-sm">
+                  <thead className="bg-zinc-50 text-zinc-600">
+                    <tr>
+                      <th className="text-left px-5 py-3 font-medium">Prop</th>
+                      <th className="text-left px-5 py-3 font-medium">Type</th>
+                      <th className="text-left px-5 py-3 font-medium">Default</th>
+                      <th className="text-left px-5 py-3 font-medium">Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-200 text-zinc-800">
+                    {[
+                      ['activeItem', 'string',  '"home"', 'Matches item.id'],
+                      ['items',      'Item[]',  'DEFAULT_NAV_ITEMS', '{id, label, icon}'],
+                      ['credits',    'number',  '70',     'Shown next to the orange credit star'],
+                      ['notificationCount', 'number', '0', 'Red badge on bell when > 0'],
+                      ['user',       '{avatarUrl?, initials?}', 'null', 'Renders avatar in bottom area'],
+                      ['onNavigate', '(id) => void', '—', 'Called on item click'],
+                      ['onBellClick', '() => void', '—', ''],
+                      ['onCreditsClick', '() => void', '—', ''],
+                      ['onAvatarClick', '() => void', '—', ''],
+                      ['brand',      'ReactNode', 'null', 'Optional top-of-rail slot (logo)'],
+                    ].map(([p,t,d,n]) => (
+                      <tr key={p}>
+                        <td className="px-5 py-3 font-mono text-[12.5px]">{p}</td>
+                        <td className="px-5 py-3 font-mono text-[12.5px] text-zinc-600">{t}</td>
+                        <td className="px-5 py-3 font-mono text-[12.5px] text-zinc-600">{d}</td>
+                        <td className="px-5 py-3 text-zinc-600">{n}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+        </main>
+      </>
+    );
+  }
+
+  // A static grid of all states x all items, so states are reviewable
+  // without interacting with the live rail.
+  function StateMatrix() {
+    const items = SidebarNavDefaultItems;
+    const States = [
+      { key: 'default', label: 'Default' },
+      { key: 'hover',   label: 'Hover' },
+      { key: 'active',  label: 'Active' },
+    ];
+    return (
+      <div className="grid grid-cols-[120px_repeat(8,1fr)] gap-3 items-center">
+        <div />
+        {items.map((it) => (
+          <div key={it.id} className="text-[11px] text-zinc-500 text-center font-medium">
+            {it.label}
+          </div>
+        ))}
+        {States.map((state) => (
+          <React.Fragment key={state.key}>
+            <div className="text-[11px] font-semibold tracking-[0.08em] uppercase text-zinc-600">
+              {state.label}
+            </div>
+            {items.map((it) => (
+              <div key={it.id} className="flex justify-center">
+                <StaticNavItem item={it} state={state.key} />
+              </div>
+            ))}
+          </React.Fragment>
+        ))}
+      </div>
+    );
+  }
+
+  // Mirror of NavItem's visual states, frozen for the matrix.
+  function StaticNavItem({ item, state }) {
+    const bg =
+      state === 'default' ? 'bg-transparent' : 'bg-zinc-100';
+    const iconColor =
+      state === 'default' ? 'text-zinc-700' : 'text-zinc-900';
+    const label =
+      state === 'default' ? 'text-zinc-500' : 'text-zinc-900';
+    return (
+      <div className={`relative flex w-[60px] h-[60px] flex-col items-center justify-center gap-1.5 rounded-xl ${bg} ${iconColor}`}>
+        <span
+          aria-hidden
+          className="inline-block"
+          style={{
+            width: 20, height: 20,
+            backgroundColor: 'currentColor',
+            WebkitMaskImage: `url(${item.icon})`,
+            maskImage: `url(${item.icon})`,
+            WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat',
+            WebkitMaskPosition: 'center', maskPosition: 'center',
+            WebkitMaskSize: 'contain', maskSize: 'contain',
+          }}
+        />
+        <span className={`text-[10px] leading-[12px] font-medium ${label}`}>
+          {item.label}
+        </span>
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+</script>
+
+<div id="root"></div>
+
+</body>
+</html>
